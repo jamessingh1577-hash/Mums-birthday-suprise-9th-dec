@@ -1,0 +1,261 @@
+index.html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Happy Birthday Mum ❤️</title>
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    background: linear-gradient(135deg, #ffe5ef, #f8c5dc, #fff0f5);
+    font-family: Georgia, serif;
+    color: #914568;
+    overflow-x: hidden;
+    text-align: center;
+}
+
+#hearts {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    overflow: hidden;
+    z-index: 0;
+}
+
+.heart {
+    position: absolute;
+    bottom: -40px;
+    animation: floatUp linear infinite;
+    color: #e58caf;
+    opacity: .7;
+}
+
+@keyframes floatUp {
+    to {
+        transform: translateY(-110vh) rotate(360deg);
+        opacity: 0;
+    }
+}
+
+main {
+    position: relative;
+    z-index: 1;
+    width: min(90%, 800px);
+    min-height: 100vh;
+    margin: auto;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: 35px 10px 100px;
+}
+
+h1 {
+    color: #c34e81;
+    font-size: clamp(30px, 6vw, 45px);
+    animation: appear 1s ease;
+}
+
+p {
+    font-size: clamp(17px, 3vw, 21px);
+    line-height: 1.8;
+    animation: appear 1s ease;
+}
+
+@keyframes appear {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+button {
+    background: #d96f9b;
+    color: white;
+    border: none;
+    border-radius: 30px;
+    padding: 15px 35px;
+    font-size: 17px;
+    cursor: pointer;
+    margin-top: 30px;
+    font-family: Georgia, serif;
+    transition: .3s;
+}
+
+button:hover {
+    background: #bd4f7e;
+    transform: scale(1.08);
+}
+
+#letter {
+    font-size: 16px;
+    line-height: 1.8;
+    white-space: pre-line;
+    max-width: 740px;
+}
+
+</style>
+</head>
+
+<body>
+
+<div id="hearts"></div>
+
+<main>
+    <div id="slide"></div>
+    <button id="next" onclick="nextSlide()">NEXT ➜</button>
+</main>
+
+<script>
+
+const slides = [
+{
+    title: "A SPECIAL SURPRISE... 💗",
+    text: "I have made something just for you.\n\nSomeone very special deserves a very special day.\n\nAre you ready?"
+},
+{
+    title: "HAPPY BIRTHDAY MUM!! 🎂",
+    text: "Today is YOUR day!\n\nI hope it is filled with happiness, laughter and all the love in the world. ❤️"
+},
+{
+    title: "YOU MEAN THE WORLD TO ME 🌷",
+    text: "You are my biggest supporter,\nmy comfort and my inspiration.\n\nI am so lucky to have you as my mum."
+},
+{
+    title: "THANK YOU FOR EVERYTHING 🥹",
+    text: "Thank you for every hug, every smile,\nevery sacrifice and every little thing you do.\n\nThank you for always being there for me.\n\nI appreciate you more than you know. ❤️"
+},
+{
+    title: "HOW MUCH I LOVE YOU ❤️",
+    text: "There will never be enough words...\n\nor enough ways to show you...\n\njust how much I love you, Mum."
+}
+];
+
+const letter = [
+"Dear Mum,",
+"",
+"I honestly don't think words will ever be enough to explain how much you mean to me.",
+"",
+"Thank you for absolutely everything you do for me, for your endless love, support, patience and kindness.",
+"",
+"You have been my biggest supporter, my comfort, my guidance and one of the most important people in my life.",
+"",
+"I feel so lucky that I get to call you my mum.",
+"",
+"I love you more than you could ever imagine, and I hope I can make you as proud and happy as you make me.",
+"",
+"You deserve all the happiness in the world, not just today but every single day.",
+"",
+"Happy Birthday, Mum! ❤️",
+"I love you endlessly. Thank you for being you.",
+"",
+"All my love, always ♡"
+].join("\n");
+
+let current = 0;
+let typingTimer;
+
+function showSlide() {
+
+    clearTimeout(typingTimer);
+
+    const container = document.getElementById("slide");
+
+    if (current < slides.length) {
+
+        container.innerHTML = `
+            <h1>${slides[current].title}</h1>
+            <p>${slides[current].text.replace(/\n/g, "<br>")}</p>
+        `;
+
+        document.getElementById("next").textContent = "NEXT ➜";
+
+    } else {
+
+        container.innerHTML = `
+            <h1>A LETTER JUST FOR YOU 💌</h1>
+            <p id="letter"></p>
+        `;
+
+        document.getElementById("next").textContent = "START AGAIN ↻";
+
+        typeLetter();
+    }
+}
+
+function nextSlide() {
+
+    if (current >= slides.length) {
+        current = 0;
+    } else {
+        current++;
+    }
+
+    showSlide();
+}
+
+function typeLetter() {
+
+    const output = document.getElementById("letter");
+    let i = 0;
+
+    function type() {
+
+        if (i < letter.length) {
+
+            output.textContent += letter.charAt(i);
+
+            i++;
+
+            typingTimer = setTimeout(type, 28);
+        }
+    }
+
+    type();
+}
+
+// Floating hearts animation
+
+function createHeart() {
+
+    const heart = document.createElement("div");
+
+    heart.className = "heart";
+
+    heart.textContent = ["♥", "♡", "✿", "✨"][
+        Math.floor(Math.random() * 4)
+    ];
+
+    heart.style.left = Math.random() * 100 + "%";
+
+    heart.style.fontSize =
+        (15 + Math.random() * 25) + "px";
+
+    heart.style.animationDuration =
+        (5 + Math.random() * 7) + "s";
+
+    document.getElementById("hearts").appendChild(heart);
+
+    setTimeout(() => heart.remove(), 12000);
+}
+
+setInterval(createHeart, 450);
+
+showSlide();
+
+</script>
+
+</body>
+</html>
